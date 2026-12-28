@@ -1,0 +1,5 @@
+Le lecteur : [A REMPLIR : son metier, programme ou non, sans son nom]
+Lignes comprises : [A REMPLIR]/10
+Lignes relues : [A REMPLIR : numeros ou aucune]
+Mes recritures : [A REMPLIR : chaque ligne relue, reecrite a partir du geste]
+Ce que je change dans l'outil : [A REMPLIR]

@@ -1,0 +1,5 @@
+commit : 7444b45
+Ou cela s'arrete : VALIDATION
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:579
+Le temoin : par le graphe 0, le noeud seul 5, apres correction 5. L'addition est juste : Connect refuse la liaison resultat -> texte (reel vers texte, type-incompatible), BuildPlan rend quand meme ok avec 3 etapes, et la valeur n'arrive jamais a l'affichage.
+Ce que le projet devra faire : lire le retour de chaque Connect et le montrer a l'utilisateur, et declarer explicitement les conversions permises avec AllowConversion (couche 3).
