@@ -1,0 +1,11 @@
+Editeur de boites : relier des actions avec des fils.
+1. Double-cliquez sur le fond pour poser une boite.
+2. Cliquez sur son nom dans la liste pour la choisir.
+3. Glissez une boite par son titre pour la deplacer.
+4. Glissez depuis un point a droite vers un point a gauche pour relier.
+5. Cliquez sur une case vide d'une boite pour y taper une valeur.
+6. Cliquez sur un fil puis appuyez sur Suppr pour le couper.
+7. Cliquez sur une boite puis appuyez sur Suppr pour l'enlever.
+8. Appuyez sur Ctrl et Z pour revenir en arriere.
+9. Appuyez sur Espace pour lancer et voir le resultat.
+10. Appuyez sur F1 pour lire le reste.
