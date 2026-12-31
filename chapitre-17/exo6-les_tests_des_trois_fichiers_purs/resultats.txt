@@ -1,0 +1,38 @@
+01 aller-retour pixel monde pixel : OK
+02 le milieu de la vue est le centre : OK
+03 deux pixels valent une unite a zoom 2 : OK
+04 le point sous le curseur ne bouge pas au zoom : OK
+05 le zoom est multiplie : OK
+06 le zoom maximal est 64 : OK
+07 le zoom minimal est 0.02 : OK
+08 la remise a zero : OK
+09 le deplacement suit la main : OK
+10 deux images, deux identifiants : OK
+11 le clic prend l'image du dessus : OK
+12 le clic dans le vide ne prend rien : OK
+13 la rotation est prise en compte : OK
+14 selection simple : OK
+15 selection ajoutee : OK
+16 tout deselectionner : OK
+17 rectangle trace a l'envers : OK
+18 seule la selection bouge : OK
+19 miroir horizontal : OK
+20 deux miroirs s'annulent : OK
+21 suppression de la selection : OK
+22 le rangement ne superpose pas : OK
+23 les points trop proches sont ecartes : OK
+24 deux ecritures donnent les memes octets : OK
+25 relecture : images et traits : OK
+26 relecture : la vue : OK
+27 relecture : theme et grille : OK
+28 relecture : place : OK
+29 relecture : miroirs : OK
+30 relecture : octets de l'image : OK
+31 relecture : le trait : OK
+32 fichier coupe refuse : OK
+33 mauvaise signature refusee : OK
+34 grille : la borne exacte est acceptee : OK
+35 l'image montee reste l'image active : OK
+36 un point a la distance minimale est garde : OK
+37 relecture : grille cachee et theme clair : OK
+TOUS LES TESTS PASSENT

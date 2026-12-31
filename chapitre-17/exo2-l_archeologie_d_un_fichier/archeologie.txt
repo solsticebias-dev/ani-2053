@@ -1,0 +1,9 @@
+commit : 7444b451e
+Le fichier : Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/DirectX/NkDX11Context.cpp
+La commande : git log --follow --oneline -- Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/DirectX/NkDX11Context.cpp
+Sans --follow : 9
+Avec --follow : 15
+Moment 1 : 3b482678b (2026-03-12). Le code est un brouillon range sous Modules/Runtime/NKRenderer/tmp/NkGraphics/NkFinal_work, avec deux inclusions : NkDXContext.h et <cstdio>. Cause, lue dans la difference : on met au point un contexte DirectX 11 a part, hors de tout module stable.
+Moment 2 : 158608ef5 (2026-03-21). Il entre dans un module a lui, NKContext, et ajoute NkPlatformDetect.h, NkLog.h, NkWindow.h et NkGpuPolicy.h. Cause, lue dans la difference : le contexte doit se brancher sur le moteur (detection de plateforme, journal, fenetre, choix du GPU) au lieu de vivre seul.
+Moment 3 : f36e38789 (2026-05-29). Il passe de NKContext a NKCanvas, et l'inclusion NKContext/Core/NkGpuPolicy.h devient NKCanvas/Core/NkGpuPolicy.h. Cause : le contexte graphique est rattache au module qui dessine. Le message du commit parle de NkImage et ne dit rien de ce deplacement.
+Sa forme actuelle : un service du moteur, range dans NKCanvas a cote du rendu 2D qui s'en sert, et dependant de la plateforme, du journal et de la fenetre ; les commits suivants (reformatage, noms, auteurs, corrections) ne changent plus ses inclusions.

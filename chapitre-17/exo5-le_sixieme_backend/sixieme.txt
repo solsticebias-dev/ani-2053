@@ -1,0 +1,17 @@
+commit : 7444b451e
+La technologie : WebGPU (NK_GFX_API_WEBGPU existe dans NkGraphicsApi, mais la fabrique NkRenderer2DFactory n'a pas de rendu 2D pour elle)
+Mon estimation : [A REMPLIR avant de lire la suite : nombre de fichiers]
+La commande : git grep -l NkDX12Renderer2D -- "*.h" "*.cpp" "*.jenga"
+Le modele touche : 7
+
+Propres au backend DX12 (2) : Backend/DirectX/NkDX12Renderer2D.h et .cpp
+Partages (5) :
+- Renderer/Core/NkRenderer2DFactory.cpp : code
+- Renderer/Core/NkIRenderer2D.h : commentaire seulement
+- Renderer/Core/NkRenderer2D.h : commentaire seulement
+- Renderer/Resources/NkTexture.cpp : cite la classe en commentaire, mais declare et appelle l'enregistrement DX12 des textures
+- NKCanvas.jenga : commentaire seulement, mais les bibliotheques DX12 y sont liees
+
+A creer : Backend/WebGPU/NkWebGPURenderer2D.h et .cpp ; et, aucun contexte WebGPU n'existant dans NKCanvas/Backend, NkWebGPUContext.h et .cpp.
+A modifier : NkRenderer2DFactory.cpp (Create et IsApiSupported), NkTexture.cpp (enregistrement des textures), NKCanvas.jenga (sources et liaison) ; puis les commentaires de NkIRenderer2D.h et NkRenderer2D.h pour qu'ils restent justes.
+L'ecart : la recherche sur le nom de la classe compte 7 fichiers, dont plusieurs ne la citent qu'en commentaire, et elle ne voit pas le contexte graphique (NkDX12Context, NkDXContext.h), qui porte un autre nom. Pour WebGPU ce contexte est a ecrire en plus, donc le travail reel depasse la seule mesure du renderer.

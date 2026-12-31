@@ -1,0 +1,13 @@
+commit : 7444b451e
+Sabotage 1 : NkRefView.h:35 (PixelToWorld, axe x) : `center.x + (pixel.x` -> `center.x - (pixel.x` : ATTRAPE
+Sabotage 2 : NkRefView.h:32 (kZoomMax) : `kZoomMax = 64.0f` -> `kZoomMax = 32.0f` : ATTRAPE
+Sabotage 3 : NkRefView.h:81 (GridSpacing, seconde boucle) : `s * 0.5f * zoom >= minPixels` -> `s * 0.5f * zoom > minPixels` : RATE
+Sabotage 4 : NkRefBoard.h:113 (HitTest, ordre de parcours) : `for (int32 i = (int32)items.Size() - 1; i >= 0; --i) {` -> `for (int32 i = 0; i < (int32)items.Size(); ++i) {` : ATTRAPE
+Sabotage 5 : NkRefBoard.h:127 (Select, ajout ignore) : `if (!additive)` -> `if (true)` : ATTRAPE
+Sabotage 6 : NkRefBoard.h:219 (RaiseActive, active non suivi) : `active = other;` -> `(supprime)` : RATE
+Sabotage 7 : NkRefBoard.h:353 (AppendStrokePoint, comparaison) : `< minDist * minDist` -> `<= minDist * minDist` : RATE
+Sabotage 8 : NkRefFile.h:113 (Serialize, grille) : `showGrid ? 0 : 1` -> `0` : RATE
+Sabotage 9 : NkRefFile.h:125 (Serialize, mirrorY ecrit depuis mirrorX) : `PutU8(out, it.mirrorY ? 1 : 0);` -> `PutU8(out, it.mirrorX ? 1 : 0);` : ATTRAPE
+Sabotage 10 : NkRefFile.h:164 (Deserialize, signature non verifiee) : `m0 != 'N'` -> `(m0 != 'N' && m0 != 'X')` : ATTRAPE
+Les tests ajoutes : apres les verdicts ci-dessus (suite initiale de 33 tests), 34 pour le sabotage 3, 35 pour le 6, 36 pour le 7, 37 pour le 8. Avec la suite finale, les dix sont attrapes.
+Ce que la suite ne prouve pas : ni l'affichage, ni la souris, ni la lecture d'un vrai fichier du disque ; Pack n'est teste que sur deux images, et les valeurs extremes (NaN, tailles enormes) ne le sont pas.
